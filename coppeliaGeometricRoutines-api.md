@@ -249,7 +249,7 @@ CObbStruct* geom_copyMesh(const CObbStruct* meshObbStruct)
 
 #### Parameters:
 
-- **meshObbStruct** (const CObbStruct*): the mesh object to duplicate.
+- **meshObbStruct** (const CObbStruct\*): the mesh object to duplicate.
 
 #### Return values:
 
@@ -271,7 +271,7 @@ COcStruct* geom_copyOctree(const COcStruct* ocStruct)
 
 #### Parameters:
 
-- **ocStruct** (const COcStruct*): the OC-tree object to duplicate.
+- **ocStruct** (const COcStruct\*): the OC-tree object to duplicate.
 
 #### Return values:
 
@@ -289,7 +289,7 @@ CPcStruct* geom_copyPtcloud(const CPcStruct* pcStruct)
 
 #### Parameters:
 
-- **pcStruct** (const CPcStruct*): the point-cloud object to duplicate.
+- **pcStruct** (const CPcStruct\*): the point-cloud object to duplicate.
 
 #### Return values:
 
@@ -307,11 +307,11 @@ CObbStruct* geom_createMesh(const double* vertices,int verticesSize,const int* i
 
 #### Parameters:
 
-- **vertices** (const double*): an array with the vertices of the mesh, expressed relative to the world origin.
-- **verticesSize** (int): the size of the vertex array, i.e. 3*vertexCount.
-- **indices** (const int*): an array with the indices of the mesh.
+- **vertices** (const double\*): an array with the vertices of the mesh, expressed relative to the world origin.
+- **verticesSize** (int): the size of the vertex array, i.e. 3 \* vertexCount.
+- **indices** (const int\*): an array with the indices of the mesh.
 - **indicesSize** (int): the size of the index array, i.e. each triangle takes 3 indices.
-- **meshOrigin** (const CPose*, default: nullptr): the transformation frame of the mesh. Can be nullptr, in which case the frame of the mesh is located at the world origin.
+- **meshOrigin** (const CPose\*, default: nullptr): the transformation frame of the mesh. Can be nullptr, in which case the frame of the mesh is located at the world origin.
 - **triangleEdgeMaxLength** (double, default: 0.3): the maximum triangle size used internally for efficient calculations. A smaller size usually results in faster calculations, but larger calculation structures.
 - **maxTrianglesInBoundingBox** (int, default: 8): the maximum number of triangles in leaf bounding boxes, used internally for efficient calculations. A smaller value usually results in faster calculations, but larger calculation structures.
 
@@ -335,12 +335,12 @@ COcStruct* geom_createOctreeFromColorPoints(const double* points,int pointCnt,co
 
 #### Parameters:
 
-- **points** (const double*): an array with point data, expressed relative to the world origin.
+- **points** (const double\*): an array with point data, expressed relative to the world origin.
 - **pointCnt** (int): the number of provided points.
-- **octreeOrigin** (const CPose*, default: nullptr): the transformation frame of the OC-tree. Can be nullptr, in which case the frame of the OC-tree is located at the world origin.
+- **octreeOrigin** (const CPose\*, default: nullptr): the transformation frame of the OC-tree. Can be nullptr, in which case the frame of the OC-tree is located at the world origin.
 - **cellS** (double, default: 0.05): The desired OC-tree voxel size.
-- **rgbaData** (const unsigned char*, default: nullptr): the RGBA colors (0-255) of the various points (i.e. 4 values per point: red, green, blue and alpha).
-- **usrData** (const unsigned int*, default: nullptr): the user data of the various points (i.e. one user data per point).
+- **rgbaData** (const unsigned char\*, default: nullptr): the RGBA colors (0-255) of the various points (i.e. 4 values per point: red, green, blue and alpha).
+- **usrData** (const unsigned int\*, default: nullptr): the user data of the various points (i.e. one user data per point).
 
 #### Return values:
 
@@ -362,9 +362,9 @@ COcStruct* geom_createOctreeFromMesh(const CObbStruct* meshObbStruct,const CPose
 
 #### Parameters:
 
-- **meshObbStruct** (const CObbStruct*): the mesh object.
+- **meshObbStruct** (const CObbStruct\*): the mesh object.
 - **meshTransformation** (const CPose&): the transformation frame of the mesh object.
-- **octreeOrigin** (const CPose*, default: nullptr): the transformation frame of the OC-tree. Can be nullptr, in which case the frame of the OC-tree is located at the world origin.
+- **octreeOrigin** (const CPose\*, default: nullptr): the transformation frame of the OC-tree. Can be nullptr, in which case the frame of the OC-tree is located at the world origin.
 - **cellS** (double, default: 0.05): The desired OC-tree voxel size.
 - **rgbaData** (const unsigned char, default: nullptr): the RGBA color (0-255) of the generated voxels (4 values: red, green, blue and alpha).
 - **usrData** (unsigned int, default: 0): the user data of the generated voxels.
@@ -389,9 +389,9 @@ COcStruct* geom_createOctreeFromOctree(const COcStruct* otherOctreeStruct,const 
 
 #### Parameters:
 
-- **otherOctreeStruct** (const COcStruct*): the other OC-tree object.
+- **otherOctreeStruct** (const COcStruct\*): the other OC-tree object.
 - **otherOctreeTransformation** (const CPose&): the transformation frame of the other OC-tree object.
-- **newOctreeOrigin** (const CPose*, default: nullptr): the transformation frame of the new OC-tree. Can be nullptr, in which case the frame of the new OC-tree is located at the world origin.
+- **newOctreeOrigin** (const CPose\*, default: nullptr): the transformation frame of the new OC-tree. Can be nullptr, in which case the frame of the new OC-tree is located at the world origin.
 - **newOctreeCellS** (double, default: 0.05): The desired OC-tree voxel size.
 - **rgbaData** (const unsigned char, default: nullptr): the RGBA color (0-255) of the generated voxels (4 values: red, green, blue and alpha).
 - **usrData** (unsigned int, default: 0): the user data of the generated voxels.
@@ -416,9 +416,9 @@ COcStruct* geom_createOctreeFromPoints(const double* points,int pointCnt,const C
 
 #### Parameters:
 
-- **points** (const double*): an array with point data, expressed relative to the world origin.
+- **points** (const double\*): an array with point data, expressed relative to the world origin.
 - **pointCnt** (int): the number of provided points.
-- **octreeOrigin** (const CPose*, default: nullptr): the transformation frame of the OC-tree. Can be nullptr, in which case the frame of the OC-tree is located at the world origin.
+- **octreeOrigin** (const CPose\*, default: nullptr): the transformation frame of the OC-tree. Can be nullptr, in which case the frame of the OC-tree is located at the world origin.
 - **cellS** (double, default: 0.05): The desired OC-tree voxel size.
 - **rgbaData** (const unsigned char, default: nullptr): the RGBA color (0-255) of the generated voxels (4 values: red, green, blue and alpha).
 - **usrData** (unsigned int, default: 0): the user data of the generated voxels.
@@ -443,12 +443,12 @@ CPcStruct* geom_createPtcloudFromColorPoints(const double* points,int pointCnt,c
 
 #### Parameters:
 
-- **points** (const double*): an array with point data, expressed relative to the world origin.
+- **points** (const double\*): an array with point data, expressed relative to the world origin.
 - **pointCnt** (int): the number of provided points.
-- **ptcloudOrigin** (const CPose*, default: nullptr): the transformation frame of the point-cloud. Can be nullptr, in which case the frame of the point-cloud is located at the world origin.
+- **ptcloudOrigin** (const CPose\*, default: nullptr): the transformation frame of the point-cloud. Can be nullptr, in which case the frame of the point-cloud is located at the world origin.
 - **cellS** (double, default: 0.05): The desired voxel size of the underlying OC-tree.
 - **maxPointCnt** (int, default: 20): The maximum amount of points inside of a OC-tree voxel.
-- **rgbaData** (const unsigned char*, default: nullptr): the RGBA color (0-255) of the generated points. Specify one color per point (4 values per point: red, green, blue and alpha).
+- **rgbaData** (const unsigned char\*, default: nullptr): the RGBA color (0-255) of the generated points. Specify one color per point (4 values per point: red, green, blue and alpha).
 - **proximityTol** (double, default: 0.005): the distance tolerance to other points (i.e. point-point distances below the specified value are not permitted and points will be omitted).
 
 #### Return values:
@@ -471,9 +471,9 @@ CPcStruct* geom_createPtcloudFromPoints(const double* points,int pointCnt,const 
 
 #### Parameters:
 
-- **points** (const double*): an array with point data, expressed relative to the world origin.
+- **points** (const double\*): an array with point data, expressed relative to the world origin.
 - **pointCnt** (int): the number of provided points.
-- **ptcloudOrigin** (const CPose*, default: nullptr): the transformation frame of the point-cloud. Can be nullptr, in which case the frame of the point-cloud is located at the world origin.
+- **ptcloudOrigin** (const CPose\*, default: nullptr): the transformation frame of the point-cloud. Can be nullptr, in which case the frame of the point-cloud is located at the world origin.
 - **cellS** (double, default: 0.05): The desired voxel size of the underlying OC-tree.
 - **maxPointCnt** (int, default: 20): The maximum amount of points inside of a OC-tree voxel.
 - **rgbaData** (const unsigned char, default: nullptr): the RGBA color (0-255) of the generated points (4 values: red, green, blue and alpha).
@@ -499,7 +499,7 @@ void geom_destroyMesh(CObbStruct* meshObbStruct)
 
 #### Parameters:
 
-- **meshObbStruct** (CObbStruct*): a pointer to the mesh object.
+- **meshObbStruct** (CObbStruct\*): a pointer to the mesh object.
 
 #### Return values:
 
@@ -521,7 +521,7 @@ void geom_destroyOctree(COcStruct* ocStruct)
 
 #### Parameters:
 
-- **ocStruct** (COcStruct*): a pointer to the OC-tree object.
+- **ocStruct** (COcStruct\*): a pointer to the OC-tree object.
 
 #### Return values:
 
@@ -543,7 +543,7 @@ void geom_destroyPtcloud(CPcStruct* pcStruct)
 
 #### Parameters:
 
-- **pcStruct** (CPcStruct*): a pointer to the point-cloud object.
+- **pcStruct** (CPcStruct\*): a pointer to the point-cloud object.
 
 #### Return values:
 
@@ -622,8 +622,8 @@ bool geom_getBoxBoxDistanceIfSmaller(const CPose& box1Transformation,const C3Vec
 - **box2HalfSize** (const C3Vector&): the half-size of the second cuboid.
 - **boxesAreSolid** (bool): whether the two cuboids are solid. If true, then cuboid A being fully encompassed by cuboid B will always lead to a distance of zero between the two cuboids.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
-- **distSegPt1** (C3Vector*, default: nullptr): the minimum distance point on the first cuboid.
-- **distSegPt2** (C3Vector*, default: nullptr): the minimum distance point on the second cuboid.
+- **distSegPt1** (C3Vector\*, default: nullptr): the minimum distance point on the first cuboid.
+- **distSegPt2** (C3Vector\*, default: nullptr): the minimum distance point on the second cuboid.
 - **altRoutine** (bool, default: false): if true, an alternative calculation routine will be used.
 
 #### Return values:
@@ -675,7 +675,7 @@ bool geom_getBoxPointDistanceIfSmaller(const CPose& boxTransformation,const C3Ve
 - **boxIsSolid** (bool): whether the cuboid is solid. If true, then the point being fully encompassed by the cuboid will always lead to a distance of zero.
 - **point** (const C3Vector&): position of the point.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
-- **boxDistSegPt** (C3Vector*, default: nullptr): the minimum distance point on the cuboid.
+- **boxDistSegPt** (C3Vector\*, default: nullptr): the minimum distance point on the cuboid.
 
 #### Return values:
 
@@ -729,8 +729,8 @@ bool geom_getBoxSegmentDistanceIfSmaller(const CPose& boxTransformation,const C3
 - **segmentEndPoint** (const C3Vector&): position of vertex A on the segment.
 - **segmentVector** (const C3Vector&): vector stretching from vertex A to vertex B on the segment.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
-- **boxDistSegPt** (C3Vector*, default: nullptr): the minimum distance point on the cuboid.
-- **segmentSegPt** (C3Vector*, default: nullptr): the minimum distance point on the segment.
+- **boxDistSegPt** (C3Vector\*, default: nullptr): the minimum distance point on the cuboid.
+- **segmentSegPt** (C3Vector\*, default: nullptr): the minimum distance point on the segment.
 - **altRoutine** (bool, default: false): if true, an alternative calculation routine will be used.
 
 #### Return values:
@@ -787,8 +787,8 @@ bool geom_getBoxTriangleDistanceIfSmaller(const CPose& boxTransformation,const C
 - **v** (const C3Vector&): vector stretching from vertex A to vertex B on the triangle.
 - **w** (const C3Vector&): vector stretching from vertex A to vertex C on the triangle.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
-- **boxDistSegPt** (C3Vector*, default: nullptr): the minimum distance point on the cuboid.
-- **triangleDistSegPt** (C3Vector*, default: nullptr): the minimum distance point on the triangle.
+- **boxDistSegPt** (C3Vector\*, default: nullptr): the minimum distance point on the cuboid.
+- **triangleDistSegPt** (C3Vector\*, default: nullptr): the minimum distance point on the triangle.
 - **altRoutine** (bool, default: false): if true, an alternative calculation routine will be used.
 
 #### Return values:
@@ -811,7 +811,7 @@ CObbStruct* geom_getMeshFromSerializationData(const unsigned char* serialization
 
 #### Parameters:
 
-- **serializationData** (const unsigned char*): the serialization data previously generated with [geom_getMeshSerializationData](#geom_getMeshSerializationData).
+- **serializationData** (const unsigned char\*): the serialization data previously generated with [geom_getMeshSerializationData](#geom_getMeshSerializationData).
 
 #### Return values:
 
@@ -833,13 +833,13 @@ bool geom_getMeshMeshCollision(const CObbStruct* mesh1ObbStruct,const CPose& mes
 
 #### Parameters:
 
-- **mesh1ObbStruct** (const CObbStruct*): a pointer to the first mesh object.
+- **mesh1ObbStruct** (const CObbStruct\*): a pointer to the first mesh object.
 - **mesh1Transformation** (const CPose&): the transformation frame of the first mesh.
-- **mesh2ObbStruct** (const CObbStruct*): a pointer to the second mesh object.
+- **mesh2ObbStruct** (const CObbStruct\*): a pointer to the second mesh object.
 - **mesh2Transformation** (const CPose&): the transformation frame of the second mesh.
-- **intersections** (std::vector*, default: nullptr): if not nullptr, then all collisions will be extracted as interference segments (set to nullptr for fast operation).
-- **mesh1Caching** (int*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding triangle in mesh 1).
-- **mesh2Caching** (int*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding triangle in mesh 2).
+- **intersections** (std::vector\*, default: nullptr): if not nullptr, then all collisions will be extracted as interference segments (set to nullptr for fast operation).
+- **mesh1Caching** (int\*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding triangle in mesh 1).
+- **mesh2Caching** (int\*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding triangle in mesh 2).
 
 #### Return values:
 
@@ -861,15 +861,15 @@ bool geom_getMeshMeshDistanceIfSmaller(const CObbStruct* mesh1ObbStruct,const CP
 
 #### Parameters:
 
-- **mesh1ObbStruct** (const CObbStruct*): a pointer to the first mesh object.
+- **mesh1ObbStruct** (const CObbStruct\*): a pointer to the first mesh object.
 - **mesh1Transformation** (const CPose&): the transformation frame of the first mesh.
-- **mesh2ObbStruct** (const CObbStruct*): a pointer to the second mesh object.
+- **mesh2ObbStruct** (const CObbStruct\*): a pointer to the second mesh object.
 - **mesh2Transformation** (const CPose&): the transformation frame of the second mesh.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
-- **minDistSegPt1** (C3Vector*, default: nullptr): the minimum distance point on the first mesh.
-- **minDistSegPt2** (C3Vector*, default: nullptr): the minimum distance point on the second mesh.
-- **mesh1Caching** (int*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the triangle that holds the minimum distance point on the first mesh).
-- **mesh2Caching** (int*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the triangle that holds the minimum distance point on the second mesh).
+- **minDistSegPt1** (C3Vector\*, default: nullptr): the minimum distance point on the first mesh.
+- **minDistSegPt2** (C3Vector\*, default: nullptr): the minimum distance point on the second mesh.
+- **mesh1Caching** (int\*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the triangle that holds the minimum distance point on the first mesh).
+- **mesh2Caching** (int\*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the triangle that holds the minimum distance point on the second mesh).
 
 #### Return values:
 
@@ -891,12 +891,12 @@ bool geom_getMeshOctreeCollision(const CObbStruct* meshObbStruct,const CPose& me
 
 #### Parameters:
 
-- **meshObbStruct** (const CObbStruct*): a pointer to the mesh object.
+- **meshObbStruct** (const CObbStruct\*): a pointer to the mesh object.
 - **meshTransformation** (const CPose&): the transformation frame of the mesh.
-- **ocStruct** (const COcStruct*): a pointer to the OC-tree object.
+- **ocStruct** (const COcStruct\*): a pointer to the OC-tree object.
 - **octreeTransformation** (const CPose&): the transformation frame of the OC-tree.
-- **meshCaching** (int*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding triangle in the mesh).
-- **ocCaching** (unsigned long long int*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding voxel in the OC-tree).
+- **meshCaching** (int\*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding triangle in the mesh).
+- **ocCaching** (unsigned long long int\*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding voxel in the OC-tree).
 
 #### Return values:
 
@@ -918,15 +918,15 @@ bool geom_getMeshOctreeDistanceIfSmaller(const CObbStruct* meshObbStruct,const C
 
 #### Parameters:
 
-- **meshObbStruct** (const CObbStruct*): a pointer to the mesh object.
+- **meshObbStruct** (const CObbStruct\*): a pointer to the mesh object.
 - **meshTransformation** (const CPose&): the transformation frame of the mesh.
-- **ocStruct** (const COcStruct*): a pointer to the OC-tree object.
+- **ocStruct** (const COcStruct\*): a pointer to the OC-tree object.
 - **octreeTransformation** (const CPose&): the transformation frame of the OC-tree.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
-- **meshMinDistPt** (C3Vector*, default: nullptr): the minimum distance point on the mesh.
-- **ocMinDistPt** (C3Vector*, default: nullptr): the minimum distance point on the OC-tree.
-- **meshCaching** (int*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the triangle that holds the minimum distance point on the mesh).
-- **ocCaching** (unsigned long long int*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the voxel that holds the minimum distance point on the OC-tree).
+- **meshMinDistPt** (C3Vector\*, default: nullptr): the minimum distance point on the mesh.
+- **ocMinDistPt** (C3Vector\*, default: nullptr): the minimum distance point on the OC-tree.
+- **meshCaching** (int\*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the triangle that holds the minimum distance point on the mesh).
+- **ocCaching** (unsigned long long int\*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the voxel that holds the minimum distance point on the OC-tree).
 
 #### Return values:
 
@@ -948,12 +948,12 @@ bool geom_getMeshPointDistanceIfSmaller(const CObbStruct* meshObbStruct,const CP
 
 #### Parameters:
 
-- **meshObbStruct** (const CObbStruct*): a pointer to the mesh object.
+- **meshObbStruct** (const CObbStruct\*): a pointer to the mesh object.
 - **meshTransformation** (const CPose&): the transformation frame of the mesh.
 - **point** (const C3Vector&): the position of the point.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
-- **meshMinDistPt** (C3Vector*, default: nullptr): the minimum distance point on the mesh.
-- **caching** (int*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the triangle that holds the minimum distance point on the mesh).
+- **meshMinDistPt** (C3Vector\*, default: nullptr): the minimum distance point on the mesh.
+- **caching** (int\*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the triangle that holds the minimum distance point on the mesh).
 
 #### Return values:
 
@@ -975,15 +975,15 @@ bool geom_getMeshPtcloudDistanceIfSmaller(const CObbStruct* meshObbStruct,const 
 
 #### Parameters:
 
-- **meshObbStruct** (const CObbStruct*): a pointer to the mesh object.
+- **meshObbStruct** (const CObbStruct\*): a pointer to the mesh object.
 - **meshTransformation** (const CPose&): the transformation frame of the mesh.
-- **pcStruct** (const CPcStruct*): a pointer to the point-cloud object.
+- **pcStruct** (const CPcStruct\*): a pointer to the point-cloud object.
 - **pcTransformation** (const CPose&): the transformation frame of the point-cloud.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
-- **meshMinDistPt** (C3Vector*, default: nullptr): the minimum distance point on the mesh.
-- **pcMinDistPt** (C3Vector*, default: nullptr): the minimum distance point on the point-cloud.
-- **meshCaching** (int*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the triangle that holds the minimum distance point on the mesh).
-- **pcCaching** (unsigned long long int*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the point that holds the minimum distance point on the point-cloud).
+- **meshMinDistPt** (C3Vector\*, default: nullptr): the minimum distance point on the mesh.
+- **pcMinDistPt** (C3Vector\*, default: nullptr): the minimum distance point on the point-cloud.
+- **meshCaching** (int\*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the triangle that holds the minimum distance point on the mesh).
+- **pcCaching** (unsigned long long int\*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the point that holds the minimum distance point on the point-cloud).
 
 #### Return values:
 
@@ -1005,12 +1005,12 @@ bool geom_getMeshSegmentCollision(const CObbStruct* meshObbStruct,const CPose& m
 
 #### Parameters:
 
-- **meshObbStruct** (const CObbStruct*): a pointer to the mesh object.
+- **meshObbStruct** (const CObbStruct\*): a pointer to the mesh object.
 - **meshTransformation** (const CPose&): the transformation frame of the mesh.
 - **segmentExtremity** (const C3Vector&): position of vertex A on the segment.
 - **segmentVector** (const C3Vector&): vector stretching from vertex A to vertex B on the segment.
-- **intersections** (std::vector*, default: nullptr): if not nullptr, then all collisions will be extracted as interference segments (where both segment points are always coincident) (set to nullptr for fast operation).
-- **caching** (int*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding triangle in the mesh).
+- **intersections** (std::vector\*, default: nullptr): if not nullptr, then all collisions will be extracted as interference segments (where both segment points are always coincident) (set to nullptr for fast operation).
+- **caching** (int\*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding triangle in the mesh).
 
 #### Return values:
 
@@ -1032,14 +1032,14 @@ bool geom_getMeshSegmentDistanceIfSmaller(const CObbStruct* meshObbStruct,const 
 
 #### Parameters:
 
-- **meshObbStruct** (const CObbStruct*): a pointer to the mesh object.
+- **meshObbStruct** (const CObbStruct\*): a pointer to the mesh object.
 - **meshTransformation** (const CPose&): the transformation frame of the mesh.
 - **segmentEndPoint** (const C3Vector&): position of vertex A on the segment.
 - **segmentVector** (const C3Vector&): vector stretching from vertex A to vertex B on the segment.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
-- **meshMinDistPt** (C3Vector*, default: nullptr): the minimum distance point on the mesh.
-- **segmentDistSegPt** (C3Vector*, default: nullptr): the minimum distance point on the segment.
-- **caching** (int*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the triangle that holds the minimum distance point on the mesh).
+- **meshMinDistPt** (C3Vector\*, default: nullptr): the minimum distance point on the mesh.
+- **segmentDistSegPt** (C3Vector\*, default: nullptr): the minimum distance point on the segment.
+- **caching** (int\*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the triangle that holds the minimum distance point on the mesh).
 
 #### Return values:
 
@@ -1061,7 +1061,7 @@ void geom_getMeshSerializationData(const CObbStruct* meshObbStruct,std::vector& 
 
 #### Parameters:
 
-- **meshObbStruct** (const CObbStruct*): a pointer to the mesh object.
+- **meshObbStruct** (const CObbStruct\*): a pointer to the mesh object.
 - **serializationData** (std::vector&): the serialization data.
 
 #### Return values:
@@ -1084,13 +1084,13 @@ bool geom_getMeshTriangleCollision(const CObbStruct* meshObbStruct,const CPose& 
 
 #### Parameters:
 
-- **meshObbStruct** (const CObbStruct*): a pointer to the mesh object.
+- **meshObbStruct** (const CObbStruct\*): a pointer to the mesh object.
 - **meshTransformation** (const CPose&): the transformation frame of the mesh.
 - **p** (const C3Vector&): position of vertex A on the triangle.
 - **v** (const C3Vector&): vector stretching from vertex A to vertex B on the triangle.
 - **w** (const C3Vector&): vector stretching from vertex A to vertex C on the triangle.
-- **intersections** (std::vector*, default: nullptr): if not nullptr, then all collisions will be extracted as interference segments (set to nullptr for fast operation).
-- **caching** (int*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding triangle in the mesh).
+- **intersections** (std::vector\*, default: nullptr): if not nullptr, then all collisions will be extracted as interference segments (set to nullptr for fast operation).
+- **caching** (int\*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding triangle in the mesh).
 
 #### Return values:
 
@@ -1112,15 +1112,15 @@ bool geom_getMeshTriangleDistanceIfSmaller(const CObbStruct* meshObbStruct,const
 
 #### Parameters:
 
-- **meshObbStruct** (const CObbStruct*): a pointer to the mesh object.
+- **meshObbStruct** (const CObbStruct\*): a pointer to the mesh object.
 - **meshTransformation** (const CPose&): the transformation frame of the mesh.
 - **p** (const C3Vector&): position of vertex A on the triangle.
 - **v** (const C3Vector&): vector stretching from vertex A to vertex B on the triangle.
 - **w** (const C3Vector&): vector stretching from vertex A to vertex C on the triangle.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
-- **meshMinDistPt** (C3Vector*, default: nullptr): the minimum distance point on the mesh.
-- **triangleMinDistPt** (C3Vector*, default: nullptr): the minimum distance point on the triangle.
-- **caching** (int*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the triangle that holds the minimum distance point on the mesh).
+- **meshMinDistPt** (C3Vector\*, default: nullptr): the minimum distance point on the mesh.
+- **triangleMinDistPt** (C3Vector\*, default: nullptr): the minimum distance point on the triangle.
+- **caching** (int\*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the triangle that holds the minimum distance point on the mesh).
 
 #### Return values:
 
@@ -1142,7 +1142,7 @@ COcStruct* geom_getOctreeFromSerializationData(const unsigned char* serializatio
 
 #### Parameters:
 
-- **serializationData** (const unsigned char*): the serialization data previously generated with [geom_getOctreeSerializationData](#geom_getOctreeSerializationData).
+- **serializationData** (const unsigned char\*): the serialization data previously generated with [geom_getOctreeSerializationData](#geom_getOctreeSerializationData).
 
 #### Return values:
 
@@ -1164,12 +1164,12 @@ bool geom_getOctreeOctreeCollision(const COcStruct* oc1Struct,const CPose& octre
 
 #### Parameters:
 
-- **oc1Struct** (const COcStruct*): a pointer to the first OC-tree object.
+- **oc1Struct** (const COcStruct\*): a pointer to the first OC-tree object.
 - **octree1Transformation** (const CPose&): the transformation frame of the first OC-tree.
-- **oc2Struct** (const COcStruct*): a pointer to the second OC-tree object.
+- **oc2Struct** (const COcStruct\*): a pointer to the second OC-tree object.
 - **octree2Transformation** (const CPose&): the transformation frame of the second OC-tree.
-- **oc1Caching** (unsigned long long int*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding voxel in OC-tree 1).
-- **oc2Caching** (unsigned long long int*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding voxel in OC-tree 2).
+- **oc1Caching** (unsigned long long int\*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding voxel in OC-tree 1).
+- **oc2Caching** (unsigned long long int\*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding voxel in OC-tree 2).
 
 #### Return values:
 
@@ -1191,15 +1191,15 @@ bool geom_getOctreeOctreeDistanceIfSmaller(const COcStruct* oc1Struct,const CPos
 
 #### Parameters:
 
-- **oc1Struct** (const COcStruct*): a pointer to the first OC-tree object.
+- **oc1Struct** (const COcStruct\*): a pointer to the first OC-tree object.
 - **octree1Transformation** (const CPose&): the transformation frame of the first OC-tree.
-- **oc2Struct** (const COcStruct*): a pointer to the second OC-tree object.
+- **oc2Struct** (const COcStruct\*): a pointer to the second OC-tree object.
 - **octree2Transformation** (const CPose&): the transformation frame of the second OC-tree.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
-- **oc1MinDistPt** (C3Vector*, default: nullptr): the minimum distance point on the first OC-tree.
-- **oc2MinDistPt** (C3Vector*, default: nullptr): the minimum distance point on the second OC-tree.
-- **oc1Caching** (unsigned long long int*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the voxel that holds the minimum distance point on the first OC-tree).
-- **oc2Caching** (unsigned long long int*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the voxel that holds the minimum distance point on the second OC-tree).
+- **oc1MinDistPt** (C3Vector\*, default: nullptr): the minimum distance point on the first OC-tree.
+- **oc2MinDistPt** (C3Vector\*, default: nullptr): the minimum distance point on the second OC-tree.
+- **oc1Caching** (unsigned long long int\*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the voxel that holds the minimum distance point on the first OC-tree).
+- **oc2Caching** (unsigned long long int\*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the voxel that holds the minimum distance point on the second OC-tree).
 
 #### Return values:
 
@@ -1221,11 +1221,11 @@ bool geom_getOctreePointCollision(const COcStruct* ocStruct,const CPose& octreeT
 
 #### Parameters:
 
-- **ocStruct** (const COcStruct*): a pointer to the OC-tree object.
+- **ocStruct** (const COcStruct\*): a pointer to the OC-tree object.
 - **octreeTransformation** (const CPose&): the transformation frame of the OC-tree.
 - **point** (const C3Vector&): a point expressed relative to the world reference frame.
-- **usrData** (unsigned int*, default: nullptr): the user data of the colliding voxel.
-- **caching** (unsigned long long int*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding voxel in the OC-tree).
+- **usrData** (unsigned int\*, default: nullptr): the user data of the colliding voxel.
+- **caching** (unsigned long long int\*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding voxel in the OC-tree).
 
 #### Return values:
 
@@ -1247,12 +1247,12 @@ bool geom_getOctreePointDistanceIfSmaller(const COcStruct* ocStruct,const CPose&
 
 #### Parameters:
 
-- **ocStruct** (const COcStruct*): a pointer to the OC-tree object.
+- **ocStruct** (const COcStruct\*): a pointer to the OC-tree object.
 - **octreeTransformation** (const CPose&): the transformation frame of the OC-tree.
 - **point** (const C3Vector&): the position of the point.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
-- **ocMinDistPt** (C3Vector*, default: nullptr): the minimum distance point on the OC-tree.
-- **ocCaching** (unsigned long long int*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the voxel that holds the minimum distance point on the OC-tree).
+- **ocMinDistPt** (C3Vector\*, default: nullptr): the minimum distance point on the OC-tree.
+- **ocCaching** (unsigned long long int\*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the voxel that holds the minimum distance point on the OC-tree).
 
 #### Return values:
 
@@ -1274,12 +1274,12 @@ bool geom_getOctreePtcloudCollision(const COcStruct* ocStruct,const CPose& octre
 
 #### Parameters:
 
-- **ocStruct** (const COcStruct*): a pointer to the OC-tree object.
+- **ocStruct** (const COcStruct\*): a pointer to the OC-tree object.
 - **octreeTransformation** (const CPose&): the transformation frame of the OC-tree.
-- **pcStruct** (const CPcStruct*): a pointer to the point-cloud object.
+- **pcStruct** (const CPcStruct\*): a pointer to the point-cloud object.
 - **ptcloudTransformation** (const CPose&): the transformation frame of the point-cloud.
-- **ocCaching** (unsigned long long int*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding voxel in the OC-tree).
-- **pcCaching** (unsigned long long int*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding point in the point-cloud).
+- **ocCaching** (unsigned long long int\*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding voxel in the OC-tree).
+- **pcCaching** (unsigned long long int\*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding point in the point-cloud).
 
 #### Return values:
 
@@ -1301,15 +1301,15 @@ bool geom_getOctreePtcloudDistanceIfSmaller(const COcStruct* ocStruct,const CPos
 
 #### Parameters:
 
-- **ocStruct** (const COcStruct*): a pointer to the OC-tree object.
+- **ocStruct** (const COcStruct\*): a pointer to the OC-tree object.
 - **octreeTransformation** (const CPose&): the transformation frame of the OC-tree.
-- **pcStruct** (const CPcStruct*): a pointer to the point-cloud object.
+- **pcStruct** (const CPcStruct\*): a pointer to the point-cloud object.
 - **pcTransformation** (const CPose&): the transformation frame of the point-cloud.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
-- **ocMinDistPt** (C3Vector*, default: nullptr): the minimum distance point on the OC-tree.
-- **pcMinDistPt** (C3Vector*, default: nullptr): the minimum distance point on the point-cloud.
-- **ocCaching** (unsigned long long int*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the voxel that holds the minimum distance point on the OC-tree).
-- **pcCaching** (unsigned long long int*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the point that holds the minimum distance on the point-cloud).
+- **ocMinDistPt** (C3Vector\*, default: nullptr): the minimum distance point on the OC-tree.
+- **pcMinDistPt** (C3Vector\*, default: nullptr): the minimum distance point on the point-cloud.
+- **ocCaching** (unsigned long long int\*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the voxel that holds the minimum distance point on the OC-tree).
+- **pcCaching** (unsigned long long int\*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the point that holds the minimum distance on the point-cloud).
 
 #### Return values:
 
@@ -1331,11 +1331,11 @@ bool geom_getOctreeSegmentCollision(const COcStruct* ocStruct,const CPose& octre
 
 #### Parameters:
 
-- **ocStruct** (const COcStruct*): a pointer to the OC-tree object.
+- **ocStruct** (const COcStruct\*): a pointer to the OC-tree object.
 - **octreeTransformation** (const CPose&): the transformation frame of the OC-tree.
 - **segmentExtremity** (const C3Vector&): position of vertex A on the segment.
 - **segmentVector** (const C3Vector&): vector stretching from vertex A to vertex B on the segment.
-- **caching** (unsigned long long int*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding voxel in the OC-tree).
+- **caching** (unsigned long long int\*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding voxel in the OC-tree).
 
 #### Return values:
 
@@ -1357,14 +1357,14 @@ bool geom_getOctreeSegmentDistanceIfSmaller(const COcStruct* ocStruct,const CPos
 
 #### Parameters:
 
-- **ocStruct** (const COcStruct*): a pointer to the OC-tree object.
+- **ocStruct** (const COcStruct\*): a pointer to the OC-tree object.
 - **octreeTransformation** (const CPose&): the transformation frame of the OC-tree.
 - **segmentEndPoint** (const C3Vector&): position of vertex A on the segment.
 - **segmentVector** (const C3Vector&): vector stretching from vertex A to vertex B on the segment.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
-- **ocMinDistPt** (C3Vector*, default: nullptr): the minimum distance point on the OC-tree.
-- **segmentDistSegPt** (C3Vector*, default: nullptr): the minimum distance point on the segment.
-- **ocCaching** (unsigned long long int*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the voxel that holds the minimum distance point on the OC-tree).
+- **ocMinDistPt** (C3Vector\*, default: nullptr): the minimum distance point on the OC-tree.
+- **segmentDistSegPt** (C3Vector\*, default: nullptr): the minimum distance point on the segment.
+- **ocCaching** (unsigned long long int\*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the voxel that holds the minimum distance point on the OC-tree).
 
 #### Return values:
 
@@ -1386,7 +1386,7 @@ void geom_getOctreeSerializationData(const COcStruct* ocStruct,std::vector& seri
 
 #### Parameters:
 
-- **ocStruct** (const COcStruct*): a pointer to the OC-tree object.
+- **ocStruct** (const COcStruct\*): a pointer to the OC-tree object.
 - **serializationData** (std::vector&): the serialization data.
 
 #### Return values:
@@ -1409,12 +1409,12 @@ bool geom_getOctreeTriangleCollision(const COcStruct* ocStruct,const CPose& octr
 
 #### Parameters:
 
-- **ocStruct** (const COcStruct*): a pointer to the OC-tree object.
+- **ocStruct** (const COcStruct\*): a pointer to the OC-tree object.
 - **octreeTransformation** (const CPose&): the transformation frame of the OC-tree.
 - **p** (const C3Vector&): position of vertex A on the triangle.
 - **v** (const C3Vector&): vector stretching from vertex A to vertex B on the triangle.
 - **w** (const C3Vector&): vector stretching from vertex A to vertex C on the triangle.
-- **caching** (unsigned long long int*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding voxel in the OC-tree).
+- **caching** (unsigned long long int\*, default: nullptr): a value that can be used to speed-up next collision checking between the same two entities (memorizes the colliding voxel in the OC-tree).
 
 #### Return values:
 
@@ -1436,15 +1436,15 @@ bool geom_getOctreeTriangleDistanceIfSmaller(const COcStruct* ocStruct,const CPo
 
 #### Parameters:
 
-- **ocStruct** (const COcStruct*): a pointer to the OC-tree object.
+- **ocStruct** (const COcStruct\*): a pointer to the OC-tree object.
 - **octreeTransformation** (const CPose&): the transformation frame of the OC-tree.
 - **p** (const C3Vector&): position of vertex A on the triangle.
 - **v** (const C3Vector&): vector stretching from vertex A to vertex B on the triangle.
 - **w** (const C3Vector&): vector stretching from vertex A to vertex C on the triangle.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
-- **ocMinDistPt** (C3Vector*, default: nullptr): the minimum distance point on the OC-tree.
-- **triangleMinDistPt** (C3Vector*, default: nullptr): the minimum distance point on the triangle.
-- **ocCaching** (unsigned long long int*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the voxel that holds the minimum distance point on the OC-tree).
+- **ocMinDistPt** (C3Vector\*, default: nullptr): the minimum distance point on the OC-tree.
+- **triangleMinDistPt** (C3Vector\*, default: nullptr): the minimum distance point on the triangle.
+- **ocCaching** (unsigned long long int\*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the voxel that holds the minimum distance point on the OC-tree).
 
 #### Return values:
 
@@ -1466,9 +1466,9 @@ void geom_getOctreeVoxelData(const COcStruct* ocStruct,std::vector& voxelData,st
 
 #### Parameters:
 
-- **ocStruct** (const COcStruct*): a pointer to the OC-tree object.
+- **ocStruct** (const COcStruct\*): a pointer to the OC-tree object.
 - **voxelData** (std::vector&): the voxel data: for each voxel, there are 3 position values (XYZ) and 4 color values (RGBA, 0-1), i.e. 7 values per voxel.
-- **userData** (std::vector*, default: nullptr): the user data: for each voxel, there is one user data value.
+- **userData** (std::vector\*, default: nullptr): the user data: for each voxel, there is one user data value.
 
 #### Return values:
 
@@ -1486,7 +1486,7 @@ CPcStruct* geom_getPtcloudFromSerializationData(const unsigned char* serializati
 
 #### Parameters:
 
-- **serializationData** (const unsigned char*): the serialization data previously generated with [geom_getPtcloudSerializationData](#geom_getPtcloudSerializationData).
+- **serializationData** (const unsigned char\*): the serialization data previously generated with [geom_getPtcloudSerializationData](#geom_getPtcloudSerializationData).
 
 #### Return values:
 
@@ -1508,12 +1508,12 @@ bool geom_getPtcloudPointDistanceIfSmaller(const CPcStruct* pcStruct,const CPose
 
 #### Parameters:
 
-- **pcStruct** (const CPcStruct*): a pointer to the point-cloud object.
+- **pcStruct** (const CPcStruct\*): a pointer to the point-cloud object.
 - **pcTransformation** (const CPose&): the transformation frame of the point-cloud.
 - **point** (const C3Vector&): the position of the point.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
-- **pcMinDistPt** (C3Vector*, default: nullptr): the minimum distance point on the point-cloud.
-- **pcCaching** (unsigned long long int*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the point that holds the minimum distance point on the point-cloud).
+- **pcMinDistPt** (C3Vector\*, default: nullptr): the minimum distance point on the point-cloud.
+- **pcCaching** (unsigned long long int\*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the point that holds the minimum distance point on the point-cloud).
 
 #### Return values:
 
@@ -1535,7 +1535,7 @@ void geom_getPtcloudPoints(const CPcStruct* pcStruct,std::vector& pointData,doub
 
 #### Parameters:
 
-- **pcStruct** (const CPcStruct*): a pointer to the point-cloud object.
+- **pcStruct** (const CPcStruct\*): a pointer to the point-cloud object.
 - **pointData** (std::vector&): the point data: for each point, there are 3 position values (XYZ) and 4 color values (RGBA, 0-1), i.e. 7 values per point.
 - **prop** (double, default: 1.0): the proportion of data to retrieve, on a voxel-basis. 1.0 retrieves all data, 0.25 retrieves 25% of the data.
 
@@ -1555,15 +1555,15 @@ bool geom_getPtcloudPtcloudDistanceIfSmaller(const CPcStruct* pc1Struct,const CP
 
 #### Parameters:
 
-- **pc1Struct** (const CPcStruct*): a pointer to the first point-cloud object.
+- **pc1Struct** (const CPcStruct\*): a pointer to the first point-cloud object.
 - **pc1Transformation** (const CPose&): the transformation frame of the first point-cloud.
-- **pc2Struct** (const CPcStruct*): a pointer to the second point-cloud object.
+- **pc2Struct** (const CPcStruct\*): a pointer to the second point-cloud object.
 - **pc2Transformation** (const CPose&): the transformation frame of the second point-cloud.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
-- **pc1MinDistPt** (C3Vector*, default: nullptr): the minimum distance point on the first point-cloud.
-- **pc2MinDistPt** (C3Vector*, default: nullptr): the minimum distance point on the second point-cloud.
-- **pc1Caching** (unsigned long long int*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the point that holds the minimum distance point on the first point-cloud).
-- **pc2Caching** (unsigned long long int*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the point that holds the minimum distance point on the second point-cloud).
+- **pc1MinDistPt** (C3Vector\*, default: nullptr): the minimum distance point on the first point-cloud.
+- **pc2MinDistPt** (C3Vector\*, default: nullptr): the minimum distance point on the second point-cloud.
+- **pc1Caching** (unsigned long long int\*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the point that holds the minimum distance point on the first point-cloud).
+- **pc2Caching** (unsigned long long int\*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the point that holds the minimum distance point on the second point-cloud).
 
 #### Return values:
 
@@ -1585,14 +1585,14 @@ bool geom_getPtcloudSegmentDistanceIfSmaller(const CPcStruct* pcStruct,const CPo
 
 #### Parameters:
 
-- **pcStruct** (const CPcStruct*): a pointer to the point-cloud object.
+- **pcStruct** (const CPcStruct\*): a pointer to the point-cloud object.
 - **pcTransformation** (const CPose&): the transformation frame of the point-cloud.
 - **segmentEndPoint** (const C3Vector&): position of vertex A on the segment.
 - **segmentVector** (const C3Vector&): vector stretching from vertex A to vertex B on the segment.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
-- **pcMinDistPt** (C3Vector*, default: nullptr): the minimum distance point on the point-cloud.
-- **segmentDistSegPt** (C3Vector*, default: nullptr): the minimum distance point on the segment.
-- **pcCaching** (unsigned long long int*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the point that holds the minimum distance point on the point-cloud).
+- **pcMinDistPt** (C3Vector\*, default: nullptr): the minimum distance point on the point-cloud.
+- **segmentDistSegPt** (C3Vector\*, default: nullptr): the minimum distance point on the segment.
+- **pcCaching** (unsigned long long int\*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the point that holds the minimum distance point on the point-cloud).
 
 #### Return values:
 
@@ -1614,7 +1614,7 @@ void geom_getPtcloudSerializationData(const CPcStruct* pcStruct,std::vector& ser
 
 #### Parameters:
 
-- **pcStruct** (const CPcStruct*): a pointer to the point-cloud object.
+- **pcStruct** (const CPcStruct\*): a pointer to the point-cloud object.
 - **serializationData** (std::vector&): the serialization data.
 
 #### Return values:
@@ -1637,15 +1637,15 @@ bool geom_getPtcloudTriangleDistanceIfSmaller(const CPcStruct* pcStruct,const CP
 
 #### Parameters:
 
-- **pcStruct** (const CPcStruct*): a pointer to the point-cloud object.
+- **pcStruct** (const CPcStruct\*): a pointer to the point-cloud object.
 - **pcTransformation** (const CPose&): the transformation frame of the point-cloud.
 - **p** (const C3Vector&): position of vertex A on the triangle.
 - **v** (const C3Vector&): vector stretching from vertex A to vertex B on the triangle.
 - **w** (const C3Vector&): vector stretching from vertex A to vertex C on the triangle.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
-- **pcMinDistPt** (C3Vector*, default: nullptr): the minimum distance point on the point-cloud.
-- **triangleMinDistPt** (C3Vector*, default: nullptr): the minimum distance point on the triangle.
-- **pcCaching** (unsigned long long int*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the point that holds the minimum distance point on the point-cloud).
+- **pcMinDistPt** (C3Vector\*, default: nullptr): the minimum distance point on the point-cloud.
+- **triangleMinDistPt** (C3Vector\*, default: nullptr): the minimum distance point on the triangle.
+- **pcCaching** (unsigned long long int\*, default: nullptr): a value that can be used to speed-up next distance calculation between the same two entities (memorizes the point that holds the minimum distance point on the point-cloud).
 
 #### Return values:
 
@@ -1671,7 +1671,7 @@ bool geom_getSegmentPointDistanceIfSmaller(const C3Vector& segmentEndPoint,const
 - **segmentVector** (const C3Vector&): vector stretching from vertex A to vertex B on the segment.
 - **point** (const C3Vector&): position of the point
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
-- **segmentDistSegPt** (C3Vector*, default: nullptr): the minimum distance point on the segment.
+- **segmentDistSegPt** (C3Vector\*, default: nullptr): the minimum distance point on the segment.
 
 #### Return values:
 
@@ -1698,8 +1698,8 @@ bool geom_getSegmentSegmentDistanceIfSmaller(const C3Vector& segment1EndPoint,co
 - **segment2EndPoint** (const C3Vector&): position of point A on the second segment
 - **segment2Vector** (const C3Vector&): vector stretching from point A to point B on the second segment.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
-- **segment1DistSegPt** (C3Vector*, default: nullptr): the minimum distance point on the first segment.
-- **segment2DistSegPt** (C3Vector*, default: nullptr): the minimum distance point on the second segment.
+- **segment1DistSegPt** (C3Vector\*, default: nullptr): the minimum distance point on the first segment.
+- **segment2DistSegPt** (C3Vector\*, default: nullptr): the minimum distance point on the second segment.
 
 #### Return values:
 
@@ -1726,7 +1726,7 @@ bool geom_getTrianglePointDistanceIfSmaller(const C3Vector& p,const C3Vector& v,
 - **w** (const C3Vector&): vector stretching from vertex A to vertex C on the triangle.
 - **point** (const C3Vector&): position of the point
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
-- **triangleDistSegPt** (C3Vector*, default: nullptr): the minimum distance point on the triangle.
+- **triangleDistSegPt** (C3Vector\*, default: nullptr): the minimum distance point on the triangle.
 
 #### Return values:
 
@@ -1753,7 +1753,7 @@ bool geom_getTriangleSegmentCollision(const C3Vector& p,const C3Vector& v,const 
 - **w** (const C3Vector&): vector stretching from vertex A to vertex C on the triangle.
 - **segmentEndPoint** (const C3Vector&): position of vertex A on the segment.
 - **segmentVector** (const C3Vector&): vector stretching from vertex A to vertex B on the segment.
-- **intersections** (std::vector*, default: nullptr): if not nullptr, then a possible collision will be extracted as interference segment (where both segment points are always coincident) (set to nullptr for fast operation).
+- **intersections** (std::vector\*, default: nullptr): if not nullptr, then a possible collision will be extracted as interference segment (where both segment points are always coincident) (set to nullptr for fast operation).
 
 #### Return values:
 
@@ -1781,8 +1781,8 @@ bool geom_getTriangleSegmentDistanceIfSmaller(const C3Vector& p,const C3Vector& 
 - **segmentEndPoint** (const C3Vector&): position of vertex A on the segment.
 - **segmentVector** (const C3Vector&): vector stretching from vertex A to vertex B on the segment.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
-- **triangleDistSegPt** (C3Vector*, default: nullptr): the minimum distance point on the triangle.
-- **segmentDistSegPt** (C3Vector*, default: nullptr): the minimum distance point on the segment.
+- **triangleDistSegPt** (C3Vector\*, default: nullptr): the minimum distance point on the triangle.
+- **segmentDistSegPt** (C3Vector\*, default: nullptr): the minimum distance point on the segment.
 
 #### Return values:
 
@@ -1810,7 +1810,7 @@ bool geom_getTriangleTriangleCollision(const C3Vector& p1,const C3Vector& v1,con
 - **p2** (const C3Vector&): position of point A on triangle 2.
 - **v2** (const C3Vector&): vector stretching from point A to point B on triangle 2.
 - **w2** (const C3Vector&): vector stretching from point A to point C on triangle 2.
-- **intersections** (std::vector*, default: nullptr): if not nullptr, then all collisions will be extracted as interference segments (set to nullptr for fast operation).
+- **intersections** (std::vector\*, default: nullptr): if not nullptr, then all collisions will be extracted as interference segments (set to nullptr for fast operation).
 
 #### Return values:
 
@@ -1839,8 +1839,8 @@ bool geom_getTriangleTriangleDistanceIfSmaller(const C3Vector& p1,const C3Vector
 - **v2** (const C3Vector&): vector stretching from point A to point B on triangle 2.
 - **w2** (const C3Vector&): vector stretching from point A to point C on triangle 2.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
-- **triangle1DistSegPt** (C3Vector*, default: nullptr): the minimum distance point on the first triangle.
-- **triangle2DistSegPt** (C3Vector*, default: nullptr): the minimum distance point on the second triangle.
+- **triangle1DistSegPt** (C3Vector\*, default: nullptr): the minimum distance point on the first triangle.
+- **triangle2DistSegPt** (C3Vector\*, default: nullptr): the minimum distance point on the second triangle.
 
 #### Return values:
 
@@ -1862,12 +1862,12 @@ void geom_insertColorPointsIntoOctree(COcStruct* ocStruct,const CPose& octreeTra
 
 #### Parameters:
 
-- **ocStruct** (COcStruct*): a pointer to the OC-tree object.
+- **ocStruct** (COcStruct\*): a pointer to the OC-tree object.
 - **octreeTransformation** (const CPose&): the transformation frame of the OC-tree.
-- **points** (const double*): an array of point values (XYZ-triplets). Points are expressed relative to the world reference frame.
+- **points** (const double\*): an array of point values (XYZ-triplets). Points are expressed relative to the world reference frame.
 - **pointCnt** (int): the number of points.
-- **rgbaData** (const unsigned char*, default: nullptr): the RGBA colors (0-255) of the various points (i.e. 4 values per point: red, green, blue and alpha).
-- **usrData** (const unsigned int*, default: nullptr): the user data of the various points (i.e. one user data per point).
+- **rgbaData** (const unsigned char\*, default: nullptr): the RGBA colors (0-255) of the various points (i.e. 4 values per point: red, green, blue and alpha).
+- **usrData** (const unsigned int\*, default: nullptr): the user data of the various points (i.e. one user data per point).
 
 #### Return values:
 
@@ -1889,11 +1889,11 @@ void geom_insertColorPointsIntoPtcloud(CPcStruct* pcStruct,const CPose& ptcloudT
 
 #### Parameters:
 
-- **pcStruct** (CPcStruct*): a pointer to the point-cloud object.
+- **pcStruct** (CPcStruct\*): a pointer to the point-cloud object.
 - **ptcloudTransformation** (const CPose&): the transformation frame of the point-cloud.
-- **points** (const double*): an array of point values (XYZ-triplets). Points are expressed relative to the world reference frame.
+- **points** (const double\*): an array of point values (XYZ-triplets). Points are expressed relative to the world reference frame.
 - **pointCnt** (int): the number of points.
-- **rgbaData** (const unsigned char*, default: nullptr): the RGBA colors (0-255) of the various points (i.e. 4 values per point: red, green, blue and alpha).
+- **rgbaData** (const unsigned char\*, default: nullptr): the RGBA colors (0-255) of the various points (i.e. 4 values per point: red, green, blue and alpha).
 - **proximityTol** (double, default: 0.001): the distance tolerance to other points (i.e. point-point distances below the specified value are not permitted and points will be omitted).
 
 #### Return values:
@@ -1916,9 +1916,9 @@ void geom_insertMeshIntoOctree(COcStruct* ocStruct,const CPose& octreeTransforma
 
 #### Parameters:
 
-- **ocStruct** (COcStruct*): a pointer to the OC-tree object.
+- **ocStruct** (COcStruct\*): a pointer to the OC-tree object.
 - **octreeTransformation** (const CPose&): the transformation frame of the OC-tree.
-- **obbStruct** (const CObbStruct*): a pointer to the mesh object.
+- **obbStruct** (const CObbStruct\*): a pointer to the mesh object.
 - **meshTransformation** (const CPose&): the transformation frame of the mesh.
 - **rgbaData** (const unsigned char, default: nullptr): the RGBA color (0-255) of the generated voxels (4 values: red, green, blue and alpha).
 - **usrData** (unsigned int, default: 0): the user data of the generated voxels.
@@ -1943,9 +1943,9 @@ void geom_insertOctreeIntoOctree(COcStruct* oc1Struct,const CPose& octree1Transf
 
 #### Parameters:
 
-- **oc1Struct** (COcStruct*): a pointer to the OC-tree object.
+- **oc1Struct** (COcStruct\*): a pointer to the OC-tree object.
 - **octree1Transformation** (const CPose&): the transformation frame of the OC-tree.
-- **oc2Struct** (const COcStruct*): a pointer to the other OC-tree object.
+- **oc2Struct** (const COcStruct\*): a pointer to the other OC-tree object.
 - **octree2Transformation** (const CPose&): the transformation frame of the other OC-tree object.
 - **rgbaData** (const unsigned char, default: nullptr): the RGBA color (0-255) of the generated voxels (4 values: red, green, blue and alpha).
 - **usrData** (unsigned int, default: 0): the user data of the generated voxels.
@@ -1970,9 +1970,9 @@ void geom_insertPointsIntoOctree(COcStruct* ocStruct,const CPose& octreeTransfor
 
 #### Parameters:
 
-- **ocStruct** (COcStruct*): a pointer to the OC-tree object.
+- **ocStruct** (COcStruct\*): a pointer to the OC-tree object.
 - **octreeTransformation** (const CPose&): the transformation frame of the OC-tree.
-- **points** (const double*): an array of point values (XYZ-triplets). Points are expressed relative to the world reference frame.
+- **points** (const double\*): an array of point values (XYZ-triplets). Points are expressed relative to the world reference frame.
 - **pointCnt** (int): the number of points.
 - **rgbaData** (const unsigned char, default: nullptr): the RGBA color (0-255) of the generated voxels (4 values: red, green, blue and alpha).
 - **usrData** (unsigned int, default: 0): the user data of the generated voxels.
@@ -1997,9 +1997,9 @@ void geom_insertPointsIntoPtcloud(CPcStruct* pcStruct,const CPose& ptcloudTransf
 
 #### Parameters:
 
-- **pcStruct** (CPcStruct*): a pointer to the point-cloud object.
+- **pcStruct** (CPcStruct\*): a pointer to the point-cloud object.
 - **ptcloudTransformation** (const CPose&): the transformation frame of the point-cloud.
-- **points** (const double*): an array of point values (XYZ-triplets). Points are expressed relative to the world reference frame.
+- **points** (const double\*): an array of point values (XYZ-triplets). Points are expressed relative to the world reference frame.
 - **pointCnt** (int): the number of points.
 - **rgbaData** (const unsigned char, default: nullptr): the RGBA color (0-255) of the generated points (4 values: red, green, blue and alpha).
 - **proximityTol** (double, default: 0.001): the distance tolerance to other points (i.e. point-point distances below the specified value are not permitted and points will be omitted).
@@ -2024,9 +2024,9 @@ bool geom_intersectPointsWithPtcloud(CPcStruct* pcStruct,const CPose& ptcloudTra
 
 #### Parameters:
 
-- **pcStruct** (CPcStruct*): a pointer to the point-cloud object.
+- **pcStruct** (CPcStruct\*): a pointer to the point-cloud object.
 - **ptcloudTransformation** (const CPose&): the transformation frame of the point-cloud.
-- **points** (const double*): an array of point values (XYZ-triplets). Points are expressed relative to the world reference frame.
+- **points** (const double\*): an array of point values (XYZ-triplets). Points are expressed relative to the world reference frame.
 - **pointCnt** (int): the number of points.
 - **proximityTol** (double, default: 0.001): the distance tolerance to other points (i.e. point-point distances above the specified value will result in removal of those point-cloud points.
 
@@ -2046,7 +2046,7 @@ bool geom_isPointInVolume(const double* planesIn,int planesInSize,const CPose& s
 
 #### Parameters:
 
-- **planesIn** (const double*): an array describing a convex volume, via planes. Each plane is defined by 4 values: (Nx,Ny,Nz,D), where a point (Px,Py,Pz) lies on the inside if N*P+D>=0. N is the normal vector of the plane, pointing towards the volume inside.
+- **planesIn** (const double\*): an array describing a convex volume, via planes. Each plane is defined by 4 values: (Nx,Ny,Nz,D), where a point (Px,Py,Pz) lies on the inside if N*P+D>=0. N is the normal vector of the plane, pointing towards the volume inside.
 - **planesInSize** (int): the number of values in the planesIn array.
 - **sensorTransformation** (const CPose&): the transformation frame of the volume.
 - **point** (const C3Vector&): the point to test.
@@ -2070,7 +2070,7 @@ bool geom_raySensorDetectMeshIfSmaller(const CPose& sensorTransformation,double 
 - **sensorTransformation** (const CPose&): the transformation frame of the sensor.
 - **rayOffset** (double): the offset of the ray (i.e. where the ray starts), along its frame's Z-axis.
 - **rayLength** (double): the length of the ray.
-- **meshObbStruct** (const CObbStruct*): a pointer to the mesh object.
+- **meshObbStruct** (const CObbStruct\*): a pointer to the mesh object.
 - **meshTransformation** (const CPose&): the transformation frame of the mesh.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
 - **forbiddenDist** (double, default: 0.0): the distance threshold along the sensor's Z-axis, where detection is forbidden. If something is detected in that section of the ray, then the return will be false.
@@ -2078,9 +2078,9 @@ bool geom_raySensorDetectMeshIfSmaller(const CPose& sensorTransformation,double 
 - **frontDetection** (bool, default: true): if true, front faces of the mesh will be detected.
 - **backDetection** (bool, default: true): if true, back faces of the mesh will be detected.
 - **maxAngle** (double, default: 0.0): the maximum allowed angle between detection ray and normal vector of the detected face. Zero to ignore the maximum angle.
-- **detectPt** (C3Vector*, default: nullptr): the position of the detected point, if return value is true.
-- **triN** (C3Vector*, default: nullptr): the normal vector of the detected face, if return value is true.
-- **forbiddenDistTouched** (bool*, default: nullptr): if something was detected in the forbidden section of the sensor, then the value pointed by this pointer will be true.
+- **detectPt** (C3Vector\*, default: nullptr): the position of the detected point, if return value is true.
+- **triN** (C3Vector\*, default: nullptr): the normal vector of the detected face, if return value is true.
+- **forbiddenDistTouched** (bool\*, default: nullptr): if something was detected in the forbidden section of the sensor, then the value pointed by this pointer will be true.
 
 #### Return values:
 
@@ -2105,7 +2105,7 @@ bool geom_raySensorDetectOctreeIfSmaller(const CPose& sensorTransformation,doubl
 - **sensorTransformation** (const CPose&): the transformation frame of the sensor.
 - **rayOffset** (double): the offset of the ray (i.e. where the ray starts), along its frame's Z-axis.
 - **rayLength** (double): the length of the ray.
-- **ocStruct** (const COcStruct*): a pointer to the OC-tree object.
+- **ocStruct** (const COcStruct\*): a pointer to the OC-tree object.
 - **octreeTransformation** (const CPose&): the transformation frame of the OC-tree.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
 - **forbiddenDist** (double, default: 0.0): the distance threshold along the sensor's Z-axis, where detection is forbidden. If something is detected in that section of the ray, then the return will be false.
@@ -2113,9 +2113,9 @@ bool geom_raySensorDetectOctreeIfSmaller(const CPose& sensorTransformation,doubl
 - **frontDetection** (bool, default: true): if true, front faces of the OC-tree will be detected.
 - **backDetection** (bool, default: true): if true, back faces of the OC-tree will be detected.
 - **maxAngle** (double, default: 0.0): the maximum allowed angle between detection ray and normal vector of the detected face. Zero to ignore the maximum angle.
-- **detectPt** (C3Vector*, default: nullptr): the position of the detected point, if return value is true.
-- **triN** (C3Vector*, default: nullptr): the normal vector of the detected face, if return value is true.
-- **forbiddenDistTouched** (bool*, default: nullptr): if something was detected in the forbidden section of the sensor, then the value pointed by this pointer will be true.
+- **detectPt** (C3Vector\*, default: nullptr): the position of the detected point, if return value is true.
+- **triN** (C3Vector\*, default: nullptr): the normal vector of the detected face, if return value is true.
+- **forbiddenDistTouched** (bool\*, default: nullptr): if something was detected in the forbidden section of the sensor, then the value pointed by this pointer will be true.
 
 #### Return values:
 
@@ -2137,9 +2137,9 @@ bool geom_removeMeshFromOctree(COcStruct* ocStruct,const CPose& octreeTransforma
 
 #### Parameters:
 
-- **ocStruct** (COcStruct*): a pointer to the OC-tree object.
+- **ocStruct** (COcStruct\*): a pointer to the OC-tree object.
 - **octreeTransformation** (const CPose&): the transformation frame of the OC-tree.
-- **obbStruct** (const CObbStruct*): a pointer to the mesh object.
+- **obbStruct** (const CObbStruct\*): a pointer to the mesh object.
 - **meshTransformation** (const CPose&): the transformation frame of the mesh.
 
 #### Return values:
@@ -2162,9 +2162,9 @@ bool geom_removeOctreeFromOctree(COcStruct* oc1Struct,const CPose& octree1Transf
 
 #### Parameters:
 
-- **oc1Struct** (COcStruct*): a pointer to the OC-tree object.
+- **oc1Struct** (COcStruct\*): a pointer to the OC-tree object.
 - **octree1Transformation** (const CPose&): the transformation frame of the OC-tree.
-- **oc2Struct** (const COcStruct*): a pointer to the other OC-tree object.
+- **oc2Struct** (const COcStruct\*): a pointer to the other OC-tree object.
 - **octree2Transformation** (const CPose&): the transformation frame of the other OC-tree.
 
 #### Return values:
@@ -2187,11 +2187,11 @@ bool geom_removeOctreeFromPtcloud(CPcStruct* pcStruct,const CPose& ptcloudTransf
 
 #### Parameters:
 
-- **pcStruct** (CPcStruct*): a pointer to the point-cloud object.
+- **pcStruct** (CPcStruct\*): a pointer to the point-cloud object.
 - **ptcloudTransformation** (const CPose&): the transformation frame of the point-cloud.
-- **ocStruct** (const COcStruct*): a pointer to the OC-tree object.
+- **ocStruct** (const COcStruct\*): a pointer to the OC-tree object.
 - **octreeTransformation** (const CPose&): the transformation frame of the OC-tree.
-- **countRemoved** (int*, default: nullptr): the number of removed points.
+- **countRemoved** (int\*, default: nullptr): the number of removed points.
 
 #### Return values:
 
@@ -2213,9 +2213,9 @@ bool geom_removePointsFromOctree(COcStruct* ocStruct,const CPose& octreeTransfor
 
 #### Parameters:
 
-- **ocStruct** (COcStruct*): a pointer to the OC-tree object.
+- **ocStruct** (COcStruct\*): a pointer to the OC-tree object.
 - **octreeTransformation** (const CPose&): the transformation frame of the OC-tree.
-- **points** (const double*): an array of point values (XYZ-triplets). Points are expressed relative to the world reference frame.
+- **points** (const double\*): an array of point values (XYZ-triplets). Points are expressed relative to the world reference frame.
 - **pointCnt** (int): the number of points.
 
 #### Return values:
@@ -2238,12 +2238,12 @@ bool geom_removePointsFromPtcloud(CPcStruct* pcStruct,const CPose& ptcloudTransf
 
 #### Parameters:
 
-- **pcStruct** (CPcStruct*): a pointer to the point-cloud object.
+- **pcStruct** (CPcStruct\*): a pointer to the point-cloud object.
 - **ptcloudTransformation** (const CPose&): the transformation frame of the point-cloud.
-- **points** (const double*): an array of point values (XYZ-triplets). Points are expressed relative to the world reference frame.
+- **points** (const double\*): an array of point values (XYZ-triplets). Points are expressed relative to the world reference frame.
 - **pointCnt** (int): the number of points.
 - **proximityTol** (double): the proximity tolerance.
-- **countRemoved** (int*, default: nullptr): the number of removed points.
+- **countRemoved** (int\*, default: nullptr): the number of removed points.
 
 #### Return values:
 
@@ -2265,7 +2265,7 @@ void geom_scaleMesh(CObbStruct* meshObbStruct,double scalingFactor)
 
 #### Parameters:
 
-- **meshObbStruct** (CObbStruct*): a pointer to the mesh object.
+- **meshObbStruct** (CObbStruct\*): a pointer to the mesh object.
 - **scalingFactor** (double): the scaling factor.
 
 #### Return values:
@@ -2284,7 +2284,7 @@ void geom_scaleOctree(COcStruct* ocStruct,double scalingFactor)
 
 #### Parameters:
 
-- **ocStruct** (COcStruct*): a pointer to the OC-tree object.
+- **ocStruct** (COcStruct\*): a pointer to the OC-tree object.
 - **scalingFactor** (double): the scaling factor.
 
 #### Return values:
@@ -2303,7 +2303,7 @@ void geom_scalePtcloud(CPcStruct* pcStruct,double scalingFactor)
 
 #### Parameters:
 
-- **pcStruct** (CPcStruct*): a pointer to the point-cloud object.
+- **pcStruct** (CPcStruct\*): a pointer to the point-cloud object.
 - **scalingFactor** (double): the scaling factor.
 
 #### Return values:
@@ -2322,20 +2322,20 @@ bool geom_volumeSensorDetectMeshIfSmaller(const double* planesIn,int planesInSiz
 
 #### Parameters:
 
-- **planesIn** (const double*): an array describing a convex volume, via planes. The mesh object (or parts of it) inside the volume, and outside of volume planesOut, is detected. Each plane is defined by 4 values: (Nx,Ny,Nz,D), where a point (Px,Py,Pz) lies on the inside if N*P+D>=0. N is the normal vector of the plane, pointing towards the volume inside.
+- **planesIn** (const double\*): an array describing a convex volume, via planes. The mesh object (or parts of it) inside the volume, and outside of volume planesOut, is detected. Each plane is defined by 4 values: (Nx,Ny,Nz,D), where a point (Px,Py,Pz) lies on the inside if N \* P + D >= 0. N is the normal vector of the plane, pointing towards the volume inside.
 - **planesInSize** (int): the number of values in the planesIn array.
-- **planesOut** (const double*): an array describing a convex volume, via planes. The mesh object (or parts of it) outside the volume and inside volume planesIn, is detected. Each plane is defined by 4 values: (Nx,Ny,Nz,D), where a point (Px,Py,Pz) lies on the outside if N*P+D<0. N is the normal vector of the plane, pointing towards the volume inside. planesOut can be nullptr if planesOutSize is 0
+- **planesOut** (const double\*): an array describing a convex volume, via planes. The mesh object (or parts of it) outside the volume and inside volume planesIn, is detected. Each plane is defined by 4 values: (Nx,Ny,Nz,D), where a point (Px,Py,Pz) lies on the outside if N \* P + D < 0. N is the normal vector of the plane, pointing towards the volume inside. planesOut can be nullptr if planesOutSize is 0
 - **planesOutSize** (int): the number of values in the planesOut array.
 - **sensorTransformation** (const CPose&): the transformation frame of the sensor (also transforms the sensor's volumes).
-- **meshObbStruct** (const CObbStruct*): a pointer to the mesh object.
+- **meshObbStruct** (const CObbStruct\*): a pointer to the mesh object.
 - **meshTransformation** (const CPose&): the transformation frame of the mesh.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
 - **fast** (bool, default: false): if true, calculation will be faster, however only the first encountered feature that satisfies the detection requirements will be returned (and not the closest of those features).
 - **frontDetection** (bool, default: true): if true, front faces of the mesh will be detected.
 - **backDetection** (bool, default: true): if true, back faces of the mesh will be detected.
 - **maxAngle** (double, default: 0.0): the maximum allowed angle between detection ray and normal vector of the detected face. Zero to ignore the maximum angle.
-- **detectPt** (C3Vector*, default: nullptr): the position of the detected point, if return value is true.
-- **triN** (C3Vector*, default: nullptr): the normal vector of the detected face, if return value is true.
+- **detectPt** (C3Vector\*, default: nullptr): the position of the detected point, if return value is true.
+- **triN** (C3Vector\*, default: nullptr): the normal vector of the detected face, if return value is true.
 
 #### Return values:
 
@@ -2357,20 +2357,20 @@ bool geom_volumeSensorDetectOctreeIfSmaller(const double* planesIn,int planesInS
 
 #### Parameters:
 
-- **planesIn** (const double*): an array describing a convex volume, via planes. The OC-tree object (or parts of it) inside the volume, and outside of volume planesOut, is detected. Each plane is defined by 4 values: (Nx,Ny,Nz,D), where a point (Px,Py,Pz) lies on the inside if N*P+D>=0. N is the normal vector of the plane, pointing towards the volume inside.
+- **planesIn** (const double\*): an array describing a convex volume, via planes. The OC-tree object (or parts of it) inside the volume, and outside of volume planesOut, is detected. Each plane is defined by 4 values: (Nx,Ny,Nz,D), where a point (Px,Py,Pz) lies on the inside if N \* P + D >= 0. N is the normal vector of the plane, pointing towards the volume inside.
 - **planesInSize** (int): the number of values in the planesIn array.
-- **planesOut** (const double*): an array describing a convex volume, via planes. The OC-tree object (or parts of it) outside the volume and inside volume planesIn, is detected. Each plane is defined by 4 values: (Nx,Ny,Nz,D), where a point (Px,Py,Pz) lies on the outside if N*P+D<0. N is the normal vector of the plane, pointing towards the volume inside. planesOut can be nullptr if planesOutSize is 0
+- **planesOut** (const double\*): an array describing a convex volume, via planes. The OC-tree object (or parts of it) outside the volume and inside volume planesIn, is detected. Each plane is defined by 4 values: (Nx,Ny,Nz,D), where a point (Px,Py,Pz) lies on the outside if N \* P + D < 0. N is the normal vector of the plane, pointing towards the volume inside. planesOut can be nullptr if planesOutSize is 0
 - **planesOutSize** (int): the number of values in the planesOut array.
 - **sensorTransformation** (const CPose&): the transformation frame of the sensor (also transforms the sensor's volumes).
-- **ocStruct** (const COcStruct*): a pointer to the OC-tree object.
+- **ocStruct** (const COcStruct\*): a pointer to the OC-tree object.
 - **octreeTransformation** (const CPose&): the transformation frame of the OC-tree.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
 - **fast** (bool, default: false): if true, calculation will be faster, however only the first encountered feature that satisfies the detection requirements will be returned (and not the closest of those features).
 - **frontDetection** (bool, default: true): if true, front faces of the OC-tree will be detected.
 - **backDetection** (bool, default: true): if true, back faces of the OC-tree will be detected.
 - **maxAngle** (double, default: 0.0): the maximum allowed angle between detection ray and normal vector of the detected face. Zero to ignore the maximum angle.
-- **detectPt** (C3Vector*, default: nullptr): the position of the detected point, if return value is true.
-- **triN** (C3Vector*, default: nullptr): the normal vector of the detected face, if return value is true.
+- **detectPt** (C3Vector\*, default: nullptr): the position of the detected point, if return value is true.
+- **triN** (C3Vector\*, default: nullptr): the normal vector of the detected face, if return value is true.
 
 #### Return values:
 
@@ -2392,16 +2392,16 @@ bool geom_volumeSensorDetectPtcloudIfSmaller(const double* planesIn,int planesIn
 
 #### Parameters:
 
-- **planesIn** (const double*): an array describing a convex volume, via planes. The point-cloud object (or parts of it) inside the volume, and outside of volume planesOut, is detected. Each plane is defined by 4 values: (Nx,Ny,Nz,D), where a point (Px,Py,Pz) lies on the inside if N*P+D>=0. N is the normal vector of the plane, pointing towards the volume inside.
+- **planesIn** (const double\*): an array describing a convex volume, via planes. The point-cloud object (or parts of it) inside the volume, and outside of volume planesOut, is detected. Each plane is defined by 4 values: (Nx,Ny,Nz,D), where a point (Px,Py,Pz) lies on the inside if N \* P + D >= 0. N is the normal vector of the plane, pointing towards the volume inside.
 - **planesInSize** (int): the number of values in the planesIn array.
-- **planesOut** (const double*): an array describing a convex volume, via planes. The point-cloud object (or parts of it) outside the volume and inside volume planesIn, is detected. Each plane is defined by 4 values: (Nx,Ny,Nz,D), where a point (Px,Py,Pz) lies on the outside if N*P+D<0. N is the normal vector of the plane, pointing towards the volume inside. planesOut can be nullptr if planesOutSize is 0
+- **planesOut** (const double\*): an array describing a convex volume, via planes. The point-cloud object (or parts of it) outside the volume and inside volume planesIn, is detected. Each plane is defined by 4 values: (Nx,Ny,Nz,D), where a point (Px,Py,Pz) lies on the outside if N \* P + D < 0. N is the normal vector of the plane, pointing towards the volume inside. planesOut can be nullptr if planesOutSize is 0
 - **planesOutSize** (int): the number of values in the planesOut array.
 - **sensorTransformation** (const CPose&): the transformation frame of the sensor (also transforms the sensor's volumes).
-- **pcStruct** (const CPcStruct*): a pointer to the point-cloud object.
+- **pcStruct** (const CPcStruct\*): a pointer to the point-cloud object.
 - **ptcloudTransformation** (const CPose&): the transformation frame of the point-cloud.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
 - **fast** (bool, default: false): if true, calculation will be faster, however only the first encountered feature that satisfies the detection requirements will be returned (and not the closest of those features).
-- **detectPt** (C3Vector*, default: nullptr): the position of the detected point, if return value is true.
+- **detectPt** (C3Vector\*, default: nullptr): the position of the detected point, if return value is true.
 
 #### Return values:
 
@@ -2423,16 +2423,16 @@ bool geom_volumeSensorDetectSegmentIfSmaller(const double* planesIn,int planesIn
 
 #### Parameters:
 
-- **planesIn** (const double*): an array describing a convex volume, via planes. The segment (or parts of it) inside the volume, and outside of volume planesOut, is detected. Each plane is defined by 4 values: (Nx,Ny,Nz,D), where a point (Px,Py,Pz) lies on the inside if N*P+D>=0. N is the normal vector of the plane, pointing towards the volume inside.
+- **planesIn** (const double\*): an array describing a convex volume, via planes. The segment (or parts of it) inside the volume, and outside of volume planesOut, is detected. Each plane is defined by 4 values: (Nx,Ny,Nz,D), where a point (Px,Py,Pz) lies on the inside if N \* P + D >= 0. N is the normal vector of the plane, pointing towards the volume inside.
 - **planesInSize** (int): the number of values in the planesIn array.
-- **planesOut** (const double*): an array describing a convex volume, via planes. The segment (or parts of it) outside the volume and inside volume planesIn, is detected. Each plane is defined by 4 values: (Nx,Ny,Nz,D), where a point (Px,Py,Pz) lies on the outside if N*P+D<0. N is the normal vector of the plane, pointing towards the volume inside. planesOut can be nullptr if planesOutSize is 0
+- **planesOut** (const double\*): an array describing a convex volume, via planes. The segment (or parts of it) outside the volume and inside volume planesIn, is detected. Each plane is defined by 4 values: (Nx,Ny,Nz,D), where a point (Px,Py,Pz) lies on the outside if N \* P + D < 0. N is the normal vector of the plane, pointing towards the volume inside. planesOut can be nullptr if planesOutSize is 0
 - **planesOutSize** (int): the number of values in the planesOut array.
 - **sensorTransformation** (const CPose&): the transformation frame of the sensor (also transforms the sensor's volumes).
 - **segmentEndPoint** (const C3Vector&): position of vertex A on the segment.
 - **segmentVector** (const C3Vector&): vector stretching from vertex A to vertex B on the segment.
 - **dist** (double&): the distance threshold as input, and the minimum distance as output if it is below the threshold.
 - **maxAngle** (double, default: 0.0): the maximum allowed angle between detection ray and a perpendicular vector of the segment. Zero to ignore the maximum angle.
-- **detectPt** (C3Vector*, default: nullptr): the position of the detected point, if return value is true.
+- **detectPt** (C3Vector\*, default: nullptr): the position of the detected point, if return value is true.
 
 #### Return values:
 
@@ -2454,9 +2454,9 @@ bool geom_volumeSensorDetectTriangleIfSmaller(const double* planesIn,int planesI
 
 #### Parameters:
 
-- **planesIn** (const double*): an array describing a convex volume, via planes. The triangle (or parts of it) inside the volume, and outside of volume planesOut, is detected. Each plane is defined by 4 values: (Nx,Ny,Nz,D), where a point (Px,Py,Pz) lies on the inside if N*P+D>=0. N is the normal vector of the plane, pointing towards the volume inside.
+- **planesIn** (const double\*): an array describing a convex volume, via planes. The triangle (or parts of it) inside the volume, and outside of volume planesOut, is detected. Each plane is defined by 4 values: (Nx,Ny,Nz,D), where a point (Px,Py,Pz) lies on the inside if N \* P + D >= 0. N is the normal vector of the plane, pointing towards the volume inside.
 - **planesInSize** (int): the number of values in the planesIn array.
-- **planesOut** (const double*): an array describing a convex volume, via planes. The triangle (or parts of it) outside the volume and inside volume planesIn, is detected. Each plane is defined by 4 values: (Nx,Ny,Nz,D), where a point (Px,Py,Pz) lies on the outside if N*P+D<0. N is the normal vector of the plane, pointing towards the volume inside. planesOut can be nullptr if planesOutSize is 0
+- **planesOut** (const double\*): an array describing a convex volume, via planes. The triangle (or parts of it) outside the volume and inside volume planesIn, is detected. Each plane is defined by 4 values: (Nx,Ny,Nz,D), where a point (Px,Py,Pz) lies on the outside if N \* P + D < 0. N is the normal vector of the plane, pointing towards the volume inside. planesOut can be nullptr if planesOutSize is 0
 - **planesOutSize** (int): the number of values in the planesOut array.
 - **sensorTransformation** (const CPose&): the transformation frame of the sensor (also transforms the sensor's volumes).
 - **p** (const C3Vector&): position of vertex A on the triangle.
@@ -2466,8 +2466,8 @@ bool geom_volumeSensorDetectTriangleIfSmaller(const double* planesIn,int planesI
 - **frontDetection** (bool, default: true): if true, the front of the triangle will be detected.
 - **backDetection** (bool, default: true): if true, the back of the triangle will be detected.
 - **maxAngle** (double, default: 0.0): the maximum allowed angle between detection ray and normal vector of the triangle. Zero to ignore the maximum angle.
-- **detectPt** (C3Vector*, default: nullptr): the position of the detected point, if return value is true.
-- **triN** (C3Vector*, default: nullptr): the normal vector of the triangle, if return value is true.
+- **detectPt** (C3Vector\*, default: nullptr): the position of the detected point, if return value is true.
+- **triN** (C3Vector\*, default: nullptr): the normal vector of the triangle, if return value is true.
 
 #### Return values:
 
