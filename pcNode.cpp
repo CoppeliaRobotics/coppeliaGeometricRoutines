@@ -2,6 +2,10 @@
 #include <pcNode.h>
 #include <ocNode.h>
 #include <pcStruct.h>
+#if defined(__SSE2__) || defined(_M_X64) || (defined(_M_IX86_FP) && _M_IX86_FP>=2)
+#include <emmintrin.h>
+#define PCNODE_USE_SSE2
+#endif
 
 CPcNode::CPcNode()
 {
@@ -1135,10 +1139,6 @@ bool CPcNode::getDistance_ptcloud(double box1Size,const C3Vector& box1Center,con
     double d=CCalcUtils::getApproxDistance_box_box_x(x1,pc1M.M,C3Vector(pc1BoxHsp,pc1BoxHsp,pc1BoxHsp),x2,pc2M.M,C3Vector(pc2BoxHsp,pc2BoxHsp,pc2BoxHsp));
     if (d<dist)
     {   // We might be closer... (the matrices are only needed from here on)
-        C4X4Matrix m1(pc1M);
-        m1.X=x1;
-        C4X4Matrix m2(pc2M);
-        m2.X=x2;
         int nodeIndexToExplore=-1;
         if (pcNodes==nullptr)
         { // PC1 can't be explored. Does it have points?
@@ -1148,40 +1148,90 @@ bool CPcNode::getDistance_ptcloud(double box1Size,const C3Vector& box1Center,con
                 { // PC2 can't be explored either. Does it have points?
                     if (pc2Node->pts.size()>0)
                     { // yes. Check pt-pt distances:
+                        C4X4Matrix m1(pc1M);
+                        m1.X=x1;
+                        C4X4Matrix m2(pc2M);
+                        m2.X=x2;
                         double dSquared=dist*dist;
                         // Transform the second cell's points once instead of once per
-                        // point pair (identical values, computed once).
+                        // point pair (identical values, computed once), stored in
+                        // structure-of-arrays layout for the vectorized inner loop.
                         size_t pc2PtCnt=pc2Node->pts.size()/3;
-                        C3Vector pc2PtsBuf[256];
-                        std::vector<C3Vector> pc2PtsVec;
-                        C3Vector* pc2PtsT=pc2PtsBuf;
+                        double pc2PtsBuf[256*3];
+                        std::vector<double> pc2PtsVec;
+                        double* pc2PtsT=pc2PtsBuf;
                         if (pc2PtCnt>256)
                         {
-                            pc2PtsVec.resize(pc2PtCnt);
+                            pc2PtsVec.resize(pc2PtCnt*3);
                             pc2PtsT=&pc2PtsVec[0];
                         }
                         for (size_t j=0;j<pc2PtCnt;j++)
                         {
-                            pc2PtsT[j]=C3Vector(&pc2Node->pts[3*j]);
-                            pc2PtsT[j]*=m2;
+                            double px=pc2Node->pts[3*j];
+                            double py=pc2Node->pts[3*j+1];
+                            double pz=pc2Node->pts[3*j+2];
+                            pc2PtsT[j]=m2.M.axis[0].data[0]*px+m2.M.axis[1].data[0]*py+m2.M.axis[2].data[0]*pz+m2.X.data[0];
+                            pc2PtsT[pc2PtCnt+j]=m2.M.axis[0].data[1]*px+m2.M.axis[1].data[1]*py+m2.M.axis[2].data[1]*pz+m2.X.data[1];
+                            pc2PtsT[2*pc2PtCnt+j]=m2.M.axis[0].data[2]*px+m2.M.axis[1].data[2]*py+m2.M.axis[2].data[2]*pz+m2.X.data[2];
                         }
+                        const double* pc2X=pc2PtsT;
+                        const double* pc2Y=pc2PtsT+pc2PtCnt;
+                        const double* pc2Z=pc2PtsT+2*pc2PtCnt;
                         for (size_t i=0;i<pts.size()/3;i++)
                         {
-                            C3Vector pt1(&pts[3*i]);
-                            pt1*=m1;
-                            for (size_t j=0;j<pc2PtCnt;j++)
+                            double p1x=pts[3*i];
+                            double p1y=pts[3*i+1];
+                            double p1z=pts[3*i+2];
+                            double pt1x=m1.M.axis[0].data[0]*p1x+m1.M.axis[1].data[0]*p1y+m1.M.axis[2].data[0]*p1z+m1.X.data[0];
+                            double pt1y=m1.M.axis[0].data[1]*p1x+m1.M.axis[1].data[1]*p1y+m1.M.axis[2].data[1]*p1z+m1.X.data[1];
+                            double pt1z=m1.M.axis[0].data[2]*p1x+m1.M.axis[1].data[2]*p1y+m1.M.axis[2].data[2]*p1z+m1.X.data[2];
+                            size_t j=0;
+#ifdef PCNODE_USE_SSE2
+                            __m128d vp1x=_mm_set1_pd(pt1x);
+                            __m128d vp1y=_mm_set1_pd(pt1y);
+                            __m128d vp1z=_mm_set1_pd(pt1z);
+                            for (;j+1<pc2PtCnt;j+=2)
                             {
-                                C3Vector pt2(pc2PtsT[j]);
-                                C3Vector pt1Pt2(pt2(0)-pt1(0),pt2(1)-pt1(1),pt2(2)-pt1(2));
-                                d=pt1Pt2(0)*pt1Pt2(0)+pt1Pt2(1)*pt1Pt2(1)+pt1Pt2(2)*pt1Pt2(2);
+                                __m128d dx=_mm_sub_pd(_mm_loadu_pd(pc2X+j),vp1x);
+                                __m128d dy=_mm_sub_pd(_mm_loadu_pd(pc2Y+j),vp1y);
+                                __m128d dz=_mm_sub_pd(_mm_loadu_pd(pc2Z+j),vp1z);
+                                __m128d vd=_mm_add_pd(_mm_add_pd(_mm_mul_pd(dx,dx),_mm_mul_pd(dy,dy)),_mm_mul_pd(dz,dz));
+                                double dd[2];
+                                _mm_storeu_pd(dd,vd);
+                                for (size_t k=0;k<2;k++)
+                                {
+                                    if (dd[k]<dSquared)
+                                    {
+                                        dSquared=dd[k];
+                                        dist=sqrtf(dd[k]);
+                                        if (pc1MinDistSegPt!=nullptr)
+                                            pc1MinDistSegPt[0]=C3Vector(pt1x,pt1y,pt1z);
+                                        if (pc2MinDistSegPt!=nullptr)
+                                            pc2MinDistSegPt[0]=C3Vector(pc2X[j+k],pc2Y[j+k],pc2Z[j+k]);
+                                        if (pc1Caching!=nullptr)
+                                            pc1Caching[0]=pc1CachePos;
+                                        if (pc2Caching!=nullptr)
+                                            pc2Caching[0]=pc2CachePos;
+                                        retVal=true;
+                                    }
+                                }
+                            }
+#endif
+                            for (;j<pc2PtCnt;j++)
+                            {
+                                double qx=pc2X[j]; double qy=pc2Y[j]; double qz=pc2Z[j];
+                                double dx=qx-pt1x;
+                                double dy=qy-pt1y;
+                                double dz=qz-pt1z;
+                                d=dx*dx+dy*dy+dz*dz;
                                 if (d<dSquared)
                                 {
                                     dSquared=d;
                                     dist=sqrtf(d);
                                     if (pc1MinDistSegPt!=nullptr)
-                                        pc1MinDistSegPt[0]=pt1;
+                                        pc1MinDistSegPt[0]=C3Vector(pt1x,pt1y,pt1z);
                                     if (pc2MinDistSegPt!=nullptr)
-                                        pc2MinDistSegPt[0]=pt2;
+                                        pc2MinDistSegPt[0]=C3Vector(qx,qy,qz);
                                     if (pc1Caching!=nullptr)
                                         pc1Caching[0]=pc1CachePos;
                                     if (pc2Caching!=nullptr)
@@ -1216,13 +1266,19 @@ bool CPcNode::getDistance_ptcloud(double box1Size,const C3Vector& box1Center,con
             int otherNodeIndex=0;
             if (nodeIndexToExplore==0)
                 otherNodeIndex=1;
-            C4X4Matrix m2Rel;
-            C4X4Matrix m1Rel;
-            if (nodeIndexToExplore==0)
-                m2Rel=m1.getInverse()*m2;
-            else
-                m1Rel=m2.getInverse()*m1;
-            C4X4Matrix* mRels[2]={&m2Rel,&m1Rel};
+            // Only the translation of the relative transformation is needed below
+            // (to sort the child cells by distance). Compute it directly, with the
+            // same operation order as getInverse()*m, without building the full
+            // relative matrix.
+            const C3X3Matrix& relA=(nodeIndexToExplore==0)?pc1M.M:pc2M.M;
+            const C3Vector& relXA=(nodeIndexToExplore==0)?x1:x2;
+            const C3Vector& relXB=(nodeIndexToExplore==0)?x2:x1;
+            double relInvX[3];
+            for (size_t k=0;k<3;k++)
+                relInvX[k]=-(relA.axis[k].data[0]*relXA.data[0]+relA.axis[k].data[1]*relXA.data[1]+relA.axis[k].data[2]*relXA.data[2]);
+            C3Vector relX;
+            for (size_t k=0;k<3;k++)
+                relX.data[k]=relA.axis[k].data[0]*relXB.data[0]+relA.axis[k].data[1]*relXB.data[1]+relA.axis[k].data[2]*relXB.data[2]+relInvX[k];
             const CPcNode* pcNodes[2]={this,pc2Node};
             double boxSizes[2]={box1Size,box2Size};
             const C3Vector* boxCenters[2]={&box1Center,&box2Center};
@@ -1237,7 +1293,7 @@ bool CPcNode::getDistance_ptcloud(double box1Size,const C3Vector& box1Center,con
                 SNodeTranslation nodeTranslation;
                 nodeTranslation.transl=ocNodeTranslations[i]*boxSizes[nodeIndexToExplore];
                 nodeTranslation.index=i;
-                nodesToExplore.push_back(std::make_pair((nodeTranslation.transl-mRels[nodeIndexToExplore][0].X).getLength(),nodeTranslation));
+                nodesToExplore.push_back(std::make_pair((nodeTranslation.transl-relX).getLength(),nodeTranslation));
             }
             std::sort(nodesToExplore.begin(),nodesToExplore.end());
             unsigned long long int cellPath=(pcCachePoss[nodeIndexToExplore]>>6)<<(6+3);
